@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f5f6f2" />
+  <title>OAuth Fieldguide — Setup paths, without the guesswork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="OAuth Fieldguide home"><span class="brand-mark">↗</span><span>fieldguide<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">DEVELOPER TOOLKIT</div>
+      <button class="nav-item active" id="nav-library"><span>◫</span> App library <kbd>⌘ 1</kbd></button>
+      <button class="nav-item" id="nav-generated"><span>✳</span> Your guides <b class="nav-count" id="saved-count">0</b></button>
+      <div class="side-divider"></div>
+      <div class="side-heading">POPULAR GUIDES</div>
+      <div id="side-guides"></div>
+      <div class="sidebar-bottom"><span class="avatar">FG</span><div><strong>Fieldguide</strong><small>OAuth setup, made clear</small></div><span class="more">···</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> <strong>OAuth guide library</strong></div><div class="top-actions"><span class="status-dot"></span><span>Evidence-first guides</span><button class="icon-button" title="Help" aria-label="Help">?</button></div></header>
+      <nav class="mobile-nav" aria-label="Main navigation"><button id="mobile-library" class="active">App library</button><button id="mobile-guides">Your guides <b id="mobile-saved-count">0</b></button></nav>
+
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> OAUTH SETUP, DEMYSTIFIED</div><h1>Get your integration<br>ready to connect.</h1><p>Know what to set up, what might slow you down, and where an agent can help.</p>
+          <form class="search-form" id="search-form"><span class="search-icon">⌕</span><input id="search-input" maxlength="200" autocomplete="off" placeholder="Find an app or paste its website URL" aria-label="Search apps or enter a website" /><button type="submit">Find a guide <span>→</span></button></form>
+          <div class="hero-hint"><span class="spark">✳</span> Missing an app? Tell us what you need and we’ll draft a guide.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core"><span>◉</span></div><div class="orbit-node node-a">●</div><div class="orbit-node node-b">↗</div><div class="orbit-node node-c">⌘</div><div class="orbit-caption">APP<br><b>CONNECTED</b></div><div class="art-card"><span class="art-check">✓</span><span>Redirect URI verified</span><span class="mini-bars"><i></i><i></i><i></i></span></div></div>
+      </section>
+
+      <section class="content" id="library-view">
+        <div class="section-head"><div><div class="section-kicker">THE STARTING POINT</div><h2>Choose your app</h2><p>Setup paths vary. Start with a guide that matches your app’s review process.</p></div><button class="text-button" id="show-all">View all apps <span>→</span></button></div>
+        <div class="filters" id="filters"><button class="filter active" data-filter="all">All apps <span>04</span></button><button class="filter" data-filter="quick">Quick setup <span>02</span></button><button class="filter" data-filter="review">Review may apply <span>02</span></button></div>
+        <div class="app-grid" id="app-grid"></div>
+        <div class="method-note"><div class="method-icon">i</div><div><strong>What these estimates mean</strong><p>Setup times are planning ranges for completing the developer-side configuration. Provider approval and customer workspace admin review are separate and can add unpredictable wait time.</p></div><button id="learn-estimates" aria-label="Learn about estimates">↗</button></div>
+      </section>
+
+      <section class="content hidden" id="guide-view"><button class="back-link" id="back-library">← All guides</button><div id="guide-detail"></div></section>
+      <section class="content hidden" id="generated-view"><div class="section-head"><div><div class="section-kicker">YOUR WORKSPACE</div><h2>Your guides</h2><p>Drafts you’ve generated in this browser.</p></div></div><div class="app-grid" id="saved-grid"></div></section>
+      <footer><span>Fieldguide <span class="brand-dot">.</span></span><span>Practical OAuth setup, backed by source links</span><span>Prototype · 2026</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="generate-dialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Close">×</button><div class="dialog-icon">✳</div><div class="section-kicker">NEW GUIDE</div><h2>Let’s research the setup path.</h2><p>Enter an app name or website. The research agent searches current provider documentation, then returns a sourced draft and calls out what remains uncertain.</p><label for="app-name">App name or website</label><input id="app-name" maxlength="200" placeholder="e.g. Linear or linear.app" required /><div class="dialog-foot"><span>Live provider-doc research</span><button type="button" id="generate-button">Research guide <span>→</span></button></div><div id="research-status" class="research-status" aria-live="polite"></div><small class="dialog-disclaimer">Generated claims are tied to retrieved source URLs. Confirm permissions and account-specific review requirements before production.</small></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
