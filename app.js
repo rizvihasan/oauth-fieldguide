@@ -45,25 +45,25 @@ const APPS = {
   },
   notion: {
     name: "Notion", kind: "Productivity", symbol: "N", className: "notion",
-    difficulty: "Quick setup", level: "low", effort: "20–40 min", wait: "Public review may apply", tags: "Public integration",
+    difficulty: "Quick setup", level: "low", effort: "20–40 min", wait: "None to start OAuth; Marketplace review is optional", tags: "Public integration",
     summary: "Create an internal integration for testing, then switch to a public integration when outside users need to connect.",
-    setup: "Notion distinguishes internal integrations for a workspace from public integrations that other workspaces can authorize. Public distribution requires a review and a clear privacy and support story.",
+    setup: "Notion distinguishes internal integrations for a workspace from public integrations that other workspaces can authorize. Notion’s authorization docs say you can start the OAuth flow as soon as the client credentials and redirect URI are configured, and that Marketplace submission or review is not required for that.",
     steps: [
       "Open My integrations in the Notion developer portal and create an integration. Choose internal for a single workspace or public for customer connections.",
       "Set the integration name, associated workspace, capabilities, and redirect URI in its configuration. Ask only for the capabilities the product uses.",
-      "For a public integration, complete the provider’s review requirements, including a privacy policy and support contact as requested in the portal.",
+      "If you want to be listed in Notion’s Marketplace, that submission and its review are separate and optional. Check the current requirements in the portal; this guide has not verified them.",
       "Implement OAuth and have a workspace member explicitly share the relevant pages or databases with the connection.",
       "Test with a separate workspace before inviting customers; verify the integration only sees content shared with it."
     ],
-    blocking: "Internal integrations are tied to a workspace. Public integrations have an approval step and need user-facing information. Notion content access also depends on which pages users share with the integration.",
-    effortDetail: "Internal testing can be completed in under an hour when the redirect URI and permissions are ready. Public approval timing is controlled by Notion and is not published as a guaranteed SLA.",
-    where: "Agent can draft metadata, privacy copy checklist, and a least-privilege capability plan. A human must choose scopes, provide accurate policies/contact details, and complete provider review.",
+    blocking: "Internal integrations are tied to a workspace. Marketplace listing is a separate step from OAuth setup. Notion content access also depends on which pages users share with the integration.",
+    effortDetail: "Internal testing can be completed in under an hour when the redirect URI and permissions are ready. Marketplace review timing, if you choose to list, was not found in the sources checked.",
+    where: "Agent can draft metadata, privacy copy checklist, and a least-privilege capability plan. A human must choose scopes, provide accurate policies/contact details, and complete any Marketplace submission.",
     sources: [
       ["Notion authorization", "https://developers.notion.com/docs/authorization"],
       ["Create a public integration", "https://developers.notion.com/docs/create-a-notion-integration"],
       ["Notion integration capabilities", "https://developers.notion.com/reference/capabilities"]
     ],
-    confidence: "Official Notion docs checked · public approval timing unconfirmed", review: true
+    confidence: "Official Notion docs checked · corrected 2026-12-05: OAuth does not need review; Marketplace review not verified", review: false
   },
   discord: {
     name: "Discord", kind: "Community platform", symbol: "◉", className: "discord",
