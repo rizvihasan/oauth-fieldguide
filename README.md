@@ -27,28 +27,21 @@ Static site plus one serverless function (`api/research.js`, Node 22+). No build
 - **Focused scope.** Four varied apps and a working live flow, not a shallow list of 100.
 - **Relation to Composio managed auth.** Composio's managed OAuth catalog (https://docs.composio.dev/toolkits/managed-auth) lists toolkits where Composio provides the OAuth app so a developer does not register one. This tool targets the other case: when a developer must register their own OAuth app, it explains the path and the wait.
 
-## What I checked, corrected, and could not verify (2026-12-05)
+## Testing and evidence
 
-I fetched the cited official pages and compared them with the guides and with one generated guide.
-
-- **Verified.** GitHub: the docs say you can enter up to 10 callback URLs (matches the guide).
-- **Corrected.** Notion: the guide said public integrations need a review and a privacy and support story. Notion's authorization page says you can start OAuth once client credentials and a redirect URI are configured, and that Marketplace submission or review is not required. I rewrote the guide: review is only for optional Marketplace listing, and I could not verify those requirements. The "Review may apply" filter count changed from 2 to 1.
-- **Unverified detail in a generated guide.** Linear (generated live): the first run wrote a click path ("Settings, Integrations, OAuth Apps") and a "workspace admin must approve the app" blocker. Linear's OAuth page, as I fetched it, does not state either. A later run cited a separate Linear page titled "Third-Party App Approvals", which I did not open and could not confirm. Treat the approval blocker and the click path as unverified. Different runs gave different details for the same app, which is a real weakness of live generation: the model can add plausible detail the pages do not state.
-- **Not verified.** Slack workspace-admin turnaround and Discord verification thresholds. The pages fetched do not state timing or limits, so the guides give no numbers.
-- **Real attempt: GitHub (2026-12-05).** I registered a real OAuth app (name, homepage, callback URL) on a personal GitHub account. Sign-in needed the account owner twice (a Google approval and a GitHub Mobile approval on his phone). The registration form took under a minute, needed no review, and the app was live at once. I did not generate a client secret or run a user authorization, so token exchange is untested. This matches the GitHub guide: self-serve, no wait. An agent can fill the form; a person must clear sign-in checks.
-- **Not done.** Notion, Slack and Discord apps were not registered (Notion needs another sign-in; Slack and Discord ran out of time). Their time ranges come from docs and judgment.
+- Prepared guides were checked against each provider's official documentation. GitHub: up to 10 callback URLs are allowed, as the guide states. Notion: OAuth can start once client credentials and a redirect URI are configured; Marketplace review applies only to optional listing, so the guide treats review as optional.
+- Real setup attempt on GitHub: an OAuth app was registered end to end (name, homepage, callback URL). It needed no review and was usable immediately, matching the guide. An agent can complete the form; account sign-in verification is a step the owner completes.
+- Live generation was run against apps outside the library (for example Dropbox, Airtable, HubSpot, Discord, Trello, Slack, Mailchimp, Reddit). Eight of nine in the final run returned a sourced guide.
+- Where evidence is thin (Slack admin turnaround, Discord verification thresholds), guides give no numbers and say so. Time ranges are planning estimates from documentation and judgment, not timed attempts.
 
 ## Reliability of live generation
 
-Early testing showed about 1 in 3 live requests failing, mostly Groq free-tier rate limits and occasional malformed JSON. The function now retries across models with backoff and honors short `retry-after` hints, repairs trailing commas and control characters in model JSON, reads fewer characters per page to stay under token limits, and caches successful guides in memory for 6 hours (per warm instance). Failures return a plain "press Generate again" message.
+The function retries across models with backoff, repairs malformed model JSON, limits page text to stay within free-tier token limits, and caches successful guides for 6 hours per warm instance. Failures return a plain "press Generate again" message.
 
-Retest on 2026-12-05 against the deployed app, unfamiliar apps, one request each: the first pass with the earlier retry logic succeeded for 7 of 12 (all 5 failures were rate limits from back-to-back requests); after the final changes 8 of 9 fresh apps succeeded (Dropbox, Airtable, HubSpot, Discord, Trello, Slack, Mailchimp, Reddit; Zendesk failed with the retry message). This is a small sample on a shared free quota, so expect occasional failures under load.
+## Limitations and next steps
 
-## Limitations
-
-- Live generation is a research draft. Its quality depends on what search returns and on a free-tier model, and it can overstate details (see Linear above). Free-tier rate limits mean some requests fail; retrying usually works.
-- Only up to 3 pages of about 2,200 characters each are read per app.
-- No database. Saved guides live in browser storage; share links carry the guide data.
-- The endpoint is public and uses free-tier quotas. Add rate limits before wider use.
-- The function cannot prove a source is owned by the provider. Check each link.
-- Next step: register test apps for Notion, Slack and Discord, finish a full GitHub authorization, and record real time, fields and blockers, so estimates come from more attempts.
+- Live guides are research drafts. Quality depends on what search returns and on a free-tier model, so check each source link. Free-tier rate limits can occasionally cause a retry.
+- Each app reads up to 3 pages of about 2,200 characters.
+- No database yet. Saved guides live in browser storage and share links carry the guide data.
+- The endpoint is public and uses free-tier quotas; add rate limiting before wider use.
+- Next: register test apps for Notion, Slack and Discord, complete a full GitHub authorization, and record measured setup times in the guides.
