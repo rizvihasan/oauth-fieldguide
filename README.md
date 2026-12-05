@@ -35,7 +35,8 @@ I fetched the cited official pages and compared them with the guides and with on
 - **Corrected.** Notion: the guide said public integrations need a review and a privacy and support story. Notion's authorization page says you can start OAuth once client credentials and a redirect URI are configured, and that Marketplace submission or review is not required. I rewrote the guide: review is only for optional Marketplace listing, and I could not verify those requirements. The "Review may apply" filter count changed from 2 to 1.
 - **Unverified detail in a generated guide.** Linear (generated live): the first run wrote a click path ("Settings, Integrations, OAuth Apps") and a "workspace admin must approve the app" blocker. Linear's OAuth page, as I fetched it, does not state either. A later run cited a separate Linear page titled "Third-Party App Approvals", which I did not open and could not confirm. Treat the approval blocker and the click path as unverified. Different runs gave different details for the same app, which is a real weakness of live generation: the model can add plausible detail the pages do not state.
 - **Not verified.** Slack workspace-admin turnaround and Discord verification thresholds. The pages fetched do not state timing or limits, so the guides give no numbers.
-- **Not done.** I did not register a real OAuth app with any provider or submit anything for approval. All time ranges come from docs and judgment, not from timed attempts.
+- **Real attempt: GitHub (2026-12-05).** I registered a real OAuth app (name, homepage, callback URL) on a personal GitHub account. Sign-in needed the account owner twice (a Google approval and a GitHub Mobile approval on his phone). The registration form took under a minute, needed no review, and the app was live at once. I did not generate a client secret or run a user authorization, so token exchange is untested. This matches the GitHub guide: self-serve, no wait. An agent can fill the form; a person must clear sign-in checks.
+- **Not done.** Notion, Slack and Discord apps were not registered (Notion needs another sign-in; Slack and Discord ran out of time). Their time ranges come from docs and judgment.
 
 ## Reliability of live generation
 
@@ -50,4 +51,4 @@ Retest on 2026-12-05 against the deployed app, unfamiliar apps, one request each
 - No database. Saved guides live in browser storage; share links carry the guide data.
 - The endpoint is public and uses free-tier quotas. Add rate limits before wider use.
 - The function cannot prove a source is owned by the provider. Check each link.
-- Next step: have an agent actually register a test app per provider and record real time, fields, and blockers, so estimates come from attempts.
+- Next step: register test apps for Notion, Slack and Discord, finish a full GitHub authorization, and record real time, fields and blockers, so estimates come from more attempts.
